@@ -9,7 +9,7 @@ const PACKAGES = {
     name: "Página de servicios",
     price: 5850,
     why: "Tu negocio vende por pedido, cotización o mensaje, así que lo que más te sirve es una página profesional que muestre tus trabajos y precios y haga fácil que te escriban.",
-    includes: ["Diseño con tu marca", "Galería de trabajos", "Paquetes y precios", "Formulario de cotización", "WhatsApp y link de pago de anticipo", "Dominio propio y publicación"],
+    includes: ["Diseño con tu marca", "Galería de trabajos", "Paquetes y precios", "Formulario de cotización", "WhatsApp y link de pago de anticipo", "Tú actualizas precios y fotos desde una hoja de Google", "Dominio propio y publicación"],
     weeks: "2–3 semanas",
   },
   tienda: {
@@ -32,7 +32,7 @@ const PACKAGES = {
     price: 143500,
     soon: true,
     why: "Tu negocio ya está establecido y vende constantemente. Con la Tienda Pro tienes una tienda completa y yo me encargo de hacer los cambios para que tú solo te enfoques en vender.",
-    includes: ["Todo lo de Tienda a la medida", "Asistente con inteligencia artificial", "12 meses de administración básica incluidos: yo hago los cambios en tu sitio", "Productos nuevos, precios, fotos y promociones de temporada", "Administración activa los 12 meses por $1,500 más (pago único)", "Después, mantenimiento mensual"],
+    includes: ["Todo lo de Tienda a la medida", "Asistente con inteligencia artificial", "12 meses de mantenimiento mensual incluidos", "Esos 12 meses yo hago los cambios en tu sitio: productos, precios, fotos y promociones", "Después, mantenimiento mensual ($1,000 al mes)"],
     weeks: "5–8 semanas",
   },
 };
@@ -98,7 +98,7 @@ const STEPS = [
     title: "Presupuesto y tiempos",
     questions: [
       { id: "presupuesto", label: "¿Cuánto tienes pensado invertir en la creación del sitio?", type: "choice", required: true,
-        options: ["Menos de $6,000", "$6,000 a $12,000", "$12,000 a $16,000", "$16,000 a $25,000", "Más de $25,000", "No sé todavía"] },
+        options: ["Menos de $6,000", "$6,000 a $12,000", "$12,000 a $56,000", "$56,000 a $145,000", "Más de $145,000", "No sé todavía"] },
       { id: "fecha", label: "¿Para cuándo lo necesitas?", type: "choice", required: true, options: ["Lo antes posible", "En un mes", "En 2 o 3 meses", "Sin prisa"] },
       { id: "mantenimiento", label: "¿Te interesa que revise una vez al mes que tu sitio funcione bien? (Los cambios de contenido los haces tú)", type: "choice", required: true,
         options: ["Sí, me interesa el mantenimiento mensual ($1,000 al mes)", "No, yo lo reviso", "No sé todavía"] },
@@ -144,7 +144,7 @@ function recommend(a) {
   const notes = [];
   if (comingSoon) notes.push(`Por el tamaño de tu negocio, más adelante te convendría la ${comingSoon}, que estará disponible pronto. Mientras, arrancamos con este paquete.`);
   if (starting && advanced) notes.push("Como tu negocio va empezando, lo mejor es arrancar con este paquete y crecer a una tienda a la medida cuando tus ventas lo pidan.");
-  const budgetCap = { "Menos de $6,000": 6000, "$6,000 a $12,000": 12000, "$12,000 a $16,000": 16000, "$16,000 a $25,000": 25000 }[a.presupuesto];
+  const budgetCap = { "Menos de $6,000": 6000, "$6,000 a $12,000": 12000, "$12,000 a $56,000": 56000, "$56,000 a $145,000": 145000 }[a.presupuesto];
   if (budgetCap && PACKAGES[key].price > budgetCap) notes.push("Este paquete está arriba de tu presupuesto. Podemos empezar con algo más sencillo y crecerlo después, o ver pagos en partes.");
   if (key === "tienda" && a.productos === "31 a 100") notes.push("Tienes más de 30 productos: los adicionales se cotizan aparte ($50 c/u).");
   if (a.dominio !== "Sí") notes.push("Hará falta comprar un dominio (aprox. $250–$500 al año). Te ayudo a elegirlo.");
@@ -276,7 +276,7 @@ function renderResult() {
       </div>
       <dl class="result-meta">
         <div><dt>Tiempo de entrega</dt><dd>${r.pkg.weeks}</dd></div>
-        <div><dt>${r.key === "pro" ? "Administración" : "Mantenimiento"}</dt><dd>${r.key === "pro" ? "12 meses de básica incluidos · activa por $1,500 más (pago único)" : "Mensual · $1,000 al mes (opcional)"}</dd></div>
+        <div><dt>${r.key === "pro" ? "Administración" : "Mantenimiento"}</dt><dd>${r.key === "pro" ? "12 meses incluidos · yo hago los cambios" : "Mensual · $1,000 al mes (opcional)"}</dd></div>
         <div><dt>Forma de pago</dt><dd>50% para empezar, 50% al entregar</dd></div>
       </dl>
     </article>

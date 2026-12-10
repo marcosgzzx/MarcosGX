@@ -28,7 +28,7 @@ const PAQUETES = {
     nombre: "Página de servicios",
     precio: "$5,850 MXN",
     porque: "Tu negocio vende por pedido o cotización, así que lo más útil es una página que muestre tus trabajos y precios y haga fácil pedirte una cotización por WhatsApp.",
-    incluye: ["Diseño con tu marca", "Galería de trabajos", "Paquetes y precios", "Formulario de cotización", "WhatsApp y link de pago de anticipo", "Dominio propio y publicación"],
+    incluye: ["Diseño con tu marca", "Galería de trabajos", "Paquetes y precios", "Formulario de cotización", "WhatsApp y link de pago de anticipo", "Tú actualizas precios y fotos desde una hoja de Google", "Dominio propio y publicación"],
   },
   tienda: {
     nombre: "Tienda en línea",
@@ -46,7 +46,7 @@ const PAQUETES = {
     nombre: "Tienda Pro",
     precio: "$143,500 MXN",
     porque: "Tu negocio ya está establecido y vende constantemente. Con la Tienda Pro tienes una tienda completa y yo me encargo de hacer los cambios para que tú solo te enfoques en vender.",
-    incluye: ["Todo lo de Tienda a la medida", "Asistente con inteligencia artificial", "12 meses de administración básica incluidos: yo hago los cambios en tu sitio", "Productos nuevos, precios, fotos y promociones de temporada", "Administración activa los 12 meses por $1,500 más (pago único)", "Después, mantenimiento mensual"],
+    incluye: ["Todo lo de Tienda a la medida", "Asistente con inteligencia artificial", "12 meses de mantenimiento mensual incluidos", "Esos 12 meses yo hago los cambios en tu sitio: productos, precios, fotos y promociones", "Después, mantenimiento mensual ($1,000 al mes)"],
   },
 };
 
@@ -108,7 +108,7 @@ const OPC = {
     "Panel para administrar productos y pedidos",
     "Blog o noticias",
   ],
-  presupuesto: ["Menos de $6,000", "$6,000 a $12,000", "$12,000 a $16,000", "$16,000 a $25,000", "Más de $25,000", "No sé todavía"],
+  presupuesto: ["Menos de $6,000", "$6,000 a $12,000", "$12,000 a $56,000", "$56,000 a $145,000", "Más de $145,000", "No sé todavía"],
   mantenimiento: ["Sí, me interesa el mantenimiento mensual ($1,000 al mes)", "No, yo lo reviso", "No sé todavía"],
 };
 
@@ -239,7 +239,7 @@ function recomendar(r) {
   const notas = [];
   if (proximamente) notas.push(`Le convendría ${proximamente} (próximamente); se le recomendó ${PAQUETES[clave].nombre} mientras.`);
   if (empezando && avanzada) notas.push("Negocio empezando o con menos de 1 año: se le recomendó máximo Tienda en línea; ofrecer tienda a la medida cuando crezca.");
-  const tope = { "Menos de $6,000": 6000, "$6,000 a $12,000": 12000, "$12,000 a $16,000": 16000, "$16,000 a $25,000": 25000 }[r[P.presupuesto]];
+  const tope = { "Menos de $6,000": 6000, "$6,000 a $12,000": 12000, "$12,000 a $56,000": 56000, "$56,000 a $145,000": 145000 }[r[P.presupuesto]];
   const precio = { servicios: 5850, tienda: 11200, medida: 55750, pro: 143500 }[clave];
   if (tope && precio > tope) notas.push("Presupuesto menor al paquete: ofrecer empezar con uno más sencillo o pago en partes.");
   if (clave === "tienda" && productos === "31 a 100") notas.push("Más de 30 productos: cotizar productos extra.");
@@ -248,7 +248,7 @@ function recomendar(r) {
   if ((r[P.dominio] || "") !== "Sí") notas.push("Hay que comprar dominio.");
   if (tiene(["Agenda de citas o reservaciones"])) notas.push("Pidió agenda de citas: cotizar como extra.");
 
-  const mant = clave === "pro" ? "Tienda Pro: 12 meses de administración básica incluidos (activa por $1,500 más, pago único)"
+  const mant = clave === "pro" ? "Tienda Pro: 12 meses de mantenimiento incluidos (yo hago los cambios)"
     : quiereAdmin ? "Quiere mantenimiento mensual ($1,000)" : "Ofrecer mantenimiento mensual ($1,000)";
   notas.push(mant);
 
