@@ -91,6 +91,8 @@ h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -.005em; }
 .plan-for { color: var(--muted); font-size: .92rem; margin: 10px 0 28px; min-height: 6.4em; }
 .price { font-family: var(--serif); font-size: 2.6rem; line-height: 1; margin-bottom: 28px; }
 .price span { font-family: var(--sans); font-size: .8rem; color: var(--muted); letter-spacing: .04em; }
+.price-quote { font-size: 1.9rem; margin-bottom: 8px; }
+.price-note { font-size: .82rem; color: var(--muted); margin-bottom: 20px; }
 .plan ul { list-style: none; padding: 24px 0 0; margin: 0; border-top: 1px solid var(--line); display: grid; gap: 10px; font-size: .93rem; }
 .plan li { position: relative; padding-left: 22px; }
 .plan li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }

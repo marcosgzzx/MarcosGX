@@ -44,9 +44,9 @@ const PAQUETES = {
   },
   pro: {
     nombre: "Tienda Pro",
-    precio: "$143,500 MXN",
-    porque: "Tu negocio ya está establecido y vende constantemente. Con la Tienda Pro tienes una tienda completa y yo me encargo de hacer los cambios para que tú solo te enfoques en vender.",
-    incluye: ["Todo lo de Tienda a la medida", "Asistente con inteligencia artificial", "12 meses de mantenimiento mensual incluidos", "Esos 12 meses yo hago los cambios en tu sitio: productos, precios, fotos y promociones", "Después, mantenimiento mensual ($1,000 al mes)"],
+    precio: "Cotización personalizada (estimado $80,000–$200,000 MXN)",
+    porque: "Tu negocio ya está establecido y vende constantemente: necesitas una tienda completa hecha a tu medida. Se cotiza en una junta en línea.",
+    incluye: ["Todo lo de Tienda a la medida", "Asistente con inteligencia artificial", "12 meses de mantenimiento mensual incluidos: entro una vez al mes a revisar fallas y que todo funcione", "Tú haces los cambios y agregas productos desde tu panel", "Después, mantenimiento mensual ($1,000 al mes)"],
   },
 };
 
@@ -108,7 +108,7 @@ const OPC = {
     "Panel para administrar productos y pedidos",
     "Blog o noticias",
   ],
-  presupuesto: ["Menos de $6,000", "$6,000 a $12,000", "$12,000 a $56,000", "$56,000 a $145,000", "Más de $145,000", "No sé todavía"],
+  presupuesto: ["Menos de $6,000", "$6,000 a $12,000", "$12,000 a $56,000", "Más de $56,000", "No sé todavía"],
   mantenimiento: ["Sí, me interesa el mantenimiento mensual ($1,000 al mes)", "No, yo lo reviso", "No sé todavía"],
 };
 
@@ -239,8 +239,8 @@ function recomendar(r) {
   const notas = [];
   if (proximamente) notas.push(`Le convendría ${proximamente} (próximamente); se le recomendó ${PAQUETES[clave].nombre} mientras.`);
   if (empezando && avanzada) notas.push("Negocio empezando o con menos de 1 año: se le recomendó máximo Tienda en línea; ofrecer tienda a la medida cuando crezca.");
-  const tope = { "Menos de $6,000": 6000, "$6,000 a $12,000": 12000, "$12,000 a $56,000": 56000, "$56,000 a $145,000": 145000 }[r[P.presupuesto]];
-  const precio = { servicios: 5850, tienda: 11200, medida: 55750, pro: 143500 }[clave];
+  const tope = { "Menos de $6,000": 6000, "$6,000 a $12,000": 12000, "$12,000 a $56,000": 56000 }[r[P.presupuesto]];
+  const precio = { servicios: 5850, tienda: 11200, medida: 55750, pro: 80000 }[clave];
   if (tope && precio > tope) notas.push("Presupuesto menor al paquete: ofrecer empezar con uno más sencillo o pago en partes.");
   if (clave === "tienda" && productos === "31 a 100") notas.push("Más de 30 productos: cotizar productos extra.");
   if ((r[P.cobros] || "") !== "Sí" && clave !== "servicios") notas.push("Necesita abrir cuenta de cobro en línea (RFC/ID, CLABE).");
@@ -248,7 +248,7 @@ function recomendar(r) {
   if ((r[P.dominio] || "") !== "Sí") notas.push("Hay que comprar dominio.");
   if (tiene(["Agenda de citas o reservaciones"])) notas.push("Pidió agenda de citas: cotizar como extra.");
 
-  const mant = clave === "pro" ? "Tienda Pro: 12 meses de mantenimiento incluidos (yo hago los cambios)"
+  const mant = clave === "pro" ? "Tienda Pro: 12 meses de mantenimiento incluidos (una revisión al mes)"
     : quiereAdmin ? "Quiere mantenimiento mensual ($1,000)" : "Ofrecer mantenimiento mensual ($1,000)";
   notas.push(mant);
 
