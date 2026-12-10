@@ -46,7 +46,7 @@ const PAQUETES = {
     nombre: "Tienda Pro",
     precio: "$143,500 MXN",
     porque: "Tu negocio ya está establecido y vende constantemente. Con la Tienda Pro tienes una tienda completa y yo me encargo de hacer los cambios para que tú solo te enfoques en vender.",
-    incluye: ["Todo lo de Tienda a la medida", "Asistente con inteligencia artificial", "12 meses de administración básica incluidos: yo hago los cambios en tu sitio", "Productos nuevos, precios, fotos y promociones de temporada", "Administración activa los 12 meses por $1,500 más (pago único)", "Después, plan mensual Básico o Activo"],
+    incluye: ["Todo lo de Tienda a la medida", "Asistente con inteligencia artificial", "12 meses de administración básica incluidos: yo hago los cambios en tu sitio", "Productos nuevos, precios, fotos y promociones de temporada", "Administración activa los 12 meses por $1,500 más (pago único)", "Después, mantenimiento mensual"],
   },
 };
 
@@ -77,7 +77,7 @@ const P = {
   cobros: "¿Tienes RFC o cuenta para cobrar en línea (Mercado Pago, Stripe, PayPal)?",
   presupuesto: "¿Cuánto tienes pensado invertir en la creación del sitio?",
   fecha: "¿Para cuándo lo necesitas?",
-  mantenimiento: "¿Quién quieres que haga los cambios de tu sitio (productos, precios, promociones)?",
+  mantenimiento: "¿Te interesa que revise una vez al mes que tu sitio funcione bien? (Los cambios de contenido los haces tú)",
   referencias: "Sitios web que te gusten (links), si tienes",
   comentarios: "¿Algo más que deba saber?",
 };
@@ -109,7 +109,7 @@ const OPC = {
     "Blog o noticias",
   ],
   presupuesto: ["Menos de $6,000", "$6,000 a $12,000", "$12,000 a $16,000", "$16,000 a $25,000", "Más de $25,000", "No sé todavía"],
-  mantenimiento: ["Que tú te encargues de todo", "Sí, el Básico ($500 al mes)", "Sí, el Activo ($1,000 al mes)", "Yo lo actualizo", "No sé todavía"],
+  mantenimiento: ["Sí, me interesa el mantenimiento mensual ($1,000 al mes)", "No, yo lo reviso", "No sé todavía"],
 };
 
 // Funciones que solo cubre bien la Tienda Pro
@@ -215,7 +215,7 @@ function recomendar(r) {
     (productos === "31 a 100" && pedidos === "100 a 500");
   // La Pro es solo para negocios establecidos que quieren que tú administres el sitio
   const establecido = ["1 a 3 años", "Más de 3 años"].includes(r[P.antiguedad]) && ["100 a 500", "Más de 500"].includes(pedidos);
-  const quiereAdmin = r[P.mantenimiento] === OPC.mantenimiento[0] || String(r[P.mantenimiento] || "").startsWith("Sí, el Activo");
+  const quiereAdmin = String(r[P.mantenimiento] || "").startsWith("Sí");
 
   // Un negocio que apenas empieza o tiene menos de 1 año recibe como máximo la Tienda en línea
   const empezando = ["Estoy empezando", "Menos de 1 año"].includes(r[P.antiguedad]);
@@ -249,8 +249,7 @@ function recomendar(r) {
   if (tiene(["Agenda de citas o reservaciones"])) notas.push("Pidió agenda de citas: cotizar como extra.");
 
   const mant = clave === "pro" ? "Tienda Pro: 12 meses de administración básica incluidos (activa por $1,500 más, pago único)"
-    : String(r[P.mantenimiento] || "").startsWith("Sí, el ") ? r[P.mantenimiento]
-    : (clave !== "servicios" || pedidos === "100 a 500" || pedidos === "Más de 500") ? "Sugerir mantenimiento Activo" : "Sugerir mantenimiento Básico";
+    : quiereAdmin ? "Quiere mantenimiento mensual ($1,000)" : "Ofrecer mantenimiento mensual ($1,000)";
   notas.push(mant);
 
   return { clave, paquete: PAQUETES[clave], notas };

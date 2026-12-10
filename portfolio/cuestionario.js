@@ -32,7 +32,7 @@ const PACKAGES = {
     price: 143500,
     soon: true,
     why: "Tu negocio ya está establecido y vende constantemente. Con la Tienda Pro tienes una tienda completa y yo me encargo de hacer los cambios para que tú solo te enfoques en vender.",
-    includes: ["Todo lo de Tienda a la medida", "Asistente con inteligencia artificial", "12 meses de administración básica incluidos: yo hago los cambios en tu sitio", "Productos nuevos, precios, fotos y promociones de temporada", "Administración activa los 12 meses por $1,500 más (pago único)", "Después, plan mensual Básico o Activo"],
+    includes: ["Todo lo de Tienda a la medida", "Asistente con inteligencia artificial", "12 meses de administración básica incluidos: yo hago los cambios en tu sitio", "Productos nuevos, precios, fotos y promociones de temporada", "Administración activa los 12 meses por $1,500 más (pago único)", "Después, mantenimiento mensual"],
     weeks: "5–8 semanas",
   },
 };
@@ -100,8 +100,8 @@ const STEPS = [
       { id: "presupuesto", label: "¿Cuánto tienes pensado invertir en la creación del sitio?", type: "choice", required: true,
         options: ["Menos de $6,000", "$6,000 a $12,000", "$12,000 a $16,000", "$16,000 a $25,000", "Más de $25,000", "No sé todavía"] },
       { id: "fecha", label: "¿Para cuándo lo necesitas?", type: "choice", required: true, options: ["Lo antes posible", "En un mes", "En 2 o 3 meses", "Sin prisa"] },
-      { id: "mantenimiento", label: "¿Quién quieres que haga los cambios de tu sitio (productos, precios, promociones)?", type: "choice", required: true,
-        options: ["Que tú te encargues de todo", "Sí, el Básico ($500 al mes)", "Sí, el Activo ($1,000 al mes)", "Yo lo actualizo", "No sé todavía"] },
+      { id: "mantenimiento", label: "¿Te interesa que revise una vez al mes que tu sitio funcione bien? (Los cambios de contenido los haces tú)", type: "choice", required: true,
+        options: ["Sí, me interesa el mantenimiento mensual ($1,000 al mes)", "No, yo lo reviso", "No sé todavía"] },
       { id: "referencias", label: "Sitios web que te gusten (links)", type: "textarea", hint: "Opcional" },
       { id: "comentarios", label: "¿Algo más que deba saber?", type: "textarea", hint: "Opcional" },
     ],
@@ -124,7 +124,7 @@ function recommend(a) {
     (a.productos === "31 a 100" && a.pedidos === "100 a 500");
   // La Pro es solo para negocios establecidos que quieren que Marcos administre el sitio
   const established = ["1 a 3 años", "Más de 3 años"].includes(a.antiguedad) && ["100 a 500", "Más de 500"].includes(a.pedidos);
-  const wantsManagement = a.mantenimiento === "Que tú te encargues de todo" || a.mantenimiento?.startsWith("Sí, el Activo");
+  const wantsManagement = a.mantenimiento?.startsWith("Sí");
 
   // Un negocio que apenas empieza o tiene menos de 1 año recibe como máximo la Tienda en línea
   const starting = ["Estoy empezando", "Menos de 1 año"].includes(a.antiguedad);
@@ -154,10 +154,7 @@ function recommend(a) {
   if (a.fotos === "No tengo") notes.push("Unas buenas fotos hacen la diferencia: te doy tips para tomarlas con el celular.");
   if (features.includes("Agenda de citas o reservaciones")) notes.push("La agenda de citas se cotiza como extra.");
 
-  const maintenance = key === "pro" ? "Incluido"
-    : a.mantenimiento?.startsWith("Sí, el ") ? a.mantenimiento.replace(/^Sí, el /, "").replace(/ \(.*/, "")
-    : (key !== "servicios" || a.pedidos === "100 a 500" || a.pedidos === "Más de 500") ? "Activo" : "Básico";
-  if (key === "medida" && advanced && !established && wantsManagement) notes.push("Quieres que yo administre tu sitio: con la Tienda a la medida + mantenimiento Activo lo cubrimos. La Tienda Pro es para negocios ya establecidos.");
+  const maintenance = key === "pro" ? "Incluido" : "Mensual";
 
   return { key, pkg: PACKAGES[key], notes, maintenance };
 }
@@ -249,7 +246,7 @@ function validate() {
 }
 
 function summaryText(r) {
-  const lines = [`Hola Marcos, contesté el cuestionario para mi sitio web.`, ``, `*Paquete recomendado:* ${r.pkg.name} (${money(r.pkg.price)} MXN)`, `*Mantenimiento sugerido:* ${r.maintenance}`, ``];
+  const lines = [`Hola Marcos, contesté el cuestionario para mi sitio web.`, ``, `*Paquete recomendado:* ${r.pkg.name} (${money(r.pkg.price)} MXN)`, ``];
   for (const s of STEPS) {
     lines.push(`*${s.title}*`);
     for (const q of s.questions) {
@@ -279,7 +276,7 @@ function renderResult() {
       </div>
       <dl class="result-meta">
         <div><dt>Tiempo de entrega</dt><dd>${r.pkg.weeks}</dd></div>
-        <div><dt>${r.key === "pro" ? "Administración" : "Mantenimiento sugerido"}</dt><dd>${r.key === "pro" ? "12 meses de básica incluidos · activa por $1,500 más (pago único)" : `${esc(r.maintenance)} · ${r.maintenance === "Activo" ? "$1,000" : "$500"} al mes`}</dd></div>
+        <div><dt>${r.key === "pro" ? "Administración" : "Mantenimiento"}</dt><dd>${r.key === "pro" ? "12 meses de básica incluidos · activa por $1,500 más (pago único)" : "Mensual · $1,000 al mes (opcional)"}</dd></div>
         <div><dt>Forma de pago</dt><dd>50% para empezar, 50% al entregar</dd></div>
       </dl>
     </article>
