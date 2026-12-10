@@ -38,7 +38,7 @@ POLÍTICAS:
 - Tallas de tenis: talla mexicana = largo del pie en cm. Equivalencias: ${SHOE_SIZES.map((cm) => `${cm} cm = US ${SHOE_US[cm]}`).join(", ")}. Si está entre dos tallas, la mayor.
 - La ropa de hombre es corte muscle fit (Gymshark Onyx); el top adidas usa tallas de mujer XS a XL.
 - Esta tienda es un PROYECTO DE DEMOSTRACIÓN: no cobra ni envía pedidos y no está afiliada a las marcas.
-- El sitio lo diseñó y desarrolló @marcossgzz__. Si preguntan quién lo hizo o cómo tener un sitio así, invítalos a escribirle por WhatsApp al +52 81 2598 0531 o por Instagram @marcossgzz__ (hay un botón verde de WhatsApp en la página).`;
+- El sitio lo diseñó y desarrolló Marcos GX (Website Creation and Management). Si preguntan quién lo hizo o cómo tener un sitio así, invítalos a contestar su cuestionario de 5 minutos en marcosgzzx.github.io/MarcosGX/portfolio/cuestionario.html o a escribirle por WhatsApp al +52 81 2598 0531 (hay un botón verde de WhatsApp en la página). Su Instagram es @marcossgzz__.`;
 }
 const priceOfBase = (p) => priceOf(p, { size: p.sizePricing?.base, pack: p.defaultPack || p.packs?.[0]?.name, flavor: p.flavors?.[0]?.name, color: p.colors?.[0] });
 
@@ -61,7 +61,7 @@ function quickAnswer(q) {
   const t = fold(q);
   const has = (...w) => w.some((x) => t.includes(x));
   if (has("quien hizo", "quien creo", "quien diseno", "sitio asi", "pagina asi", "contratar", "desarrollador", "contacto"))
-    return "Este sitio lo hizo @marcossgzz__. Si quieres uno así, escríbele por WhatsApp al +52 81 2598 0531 o por Instagram @marcossgzz__.";
+    return "Este sitio lo hizo Marcos GX. Si quieres uno así, contesta su cuestionario de 5 minutos en marcosgzzx.github.io/MarcosGX/portfolio/cuestionario.html o escríbele por WhatsApp al +52 81 2598 0531.";
   if (has("envio", "envia", "llega", "entrega")) return `El envío es gratis desde ${money(FREE_SHIP)} en productos; si no, cuesta ${money(SHIPPING_FEE)}. Esta tienda es una demostración, así que no se envían pedidos.`;
   if (has("devol", "cambio", "regres")) return "Tienes 30 días para devolver ropa y tenis sin usar, o suplementos sellados. El primer cambio de talla es gratis.";
   if (has("pago", "pagar", "tarjeta", "oxxo", "paypal", "mercado")) return "Aceptamos tarjeta de crédito o débito, American Express, PayPal, Mercado Pago, efectivo en OXXO y tarjeta de regalo.";

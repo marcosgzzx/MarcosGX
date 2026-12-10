@@ -33,7 +33,7 @@ const PACKAGES = {
     soon: true,
     why: "Tu negocio ya está establecido y vende constantemente: necesitas una tienda completa hecha a tu medida. Se cotiza en una junta en línea.",
     includes: ["Todo lo de Tienda a la medida", "Asistente con inteligencia artificial", "12 meses de mantenimiento mensual incluidos: entro una vez al mes a revisar fallas y que todo funcione", "Tú haces los cambios y agregas productos desde tu panel", "Después, mantenimiento mensual ($1,000 al mes)"],
-    weeks: "5–8 semanas",
+    weeks: "Se define en la cotización",
   },
 };
 
