@@ -1,3 +1,14 @@
+# Marcos GX
+
+Website Creation and Management by Marcos GX (Monterrey, N.L.). This repository holds the Marcos GX portfolio and GYM BRO'S, the demo store it showcases.
+
+- Portfolio: https://marcosgzzx.github.io/MarcosGX/portfolio/ (`portfolio/`: `index.html`, `styles.css`, `img/`)
+- Questionnaire: https://marcosgzzx.github.io/MarcosGX/portfolio/cuestionario.html (`portfolio/cuestionario.js` holds the packages, questions and recommendation rules)
+- Google Forms version of the questionnaire: `forms/cuestionario.gs` (Apps Script)
+- Footer signature for client sites: `snippets/credito-marcos-gx.html`
+
+Package prices live in the pricing doc, `portfolio/index.html`, `portfolio/cuestionario.js` and `forms/cuestionario.gs`; change them in all four.
+
 # GYM BRO'S
 
 **Demo project:** a concept store built as a portfolio sample. It is not a real store and is not affiliated with Gymshark, adidas, On or Birdman; their names and product photos are used only as examples.

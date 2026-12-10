@@ -28,19 +28,19 @@ const PAQUETES = {
     nombre: "Página de servicios",
     precio: "$5,850 MXN",
     porque: "Tu negocio vende por pedido o cotización, así que lo más útil es una página que muestre tus trabajos y precios y haga fácil pedirte una cotización por WhatsApp.",
-    incluye: ["Diseño con tu marca", "Galería de trabajos", "Paquetes y precios", "Formulario de cotización", "WhatsApp y link de pago de anticipo", "Tú actualizas precios y fotos desde una hoja de Google", "Dominio propio y publicación"],
+    incluye: ["Diseño con tu marca", "Galería de trabajos", "Paquetes y precios", "Formulario de cotización", "WhatsApp y link de pago de anticipo", "Tú actualizas precios y fotos desde una hoja de Google", "Conexión de tu dominio y publicación"],
   },
   tienda: {
     nombre: "Tienda en línea",
     precio: "$11,200 MXN",
     porque: "Vendes productos y quieres que tus clientes compren y paguen en línea sin tener que escribirte uno por uno.",
-    incluye: ["Tienda en Tiendanube o Shopify con tu diseño", "Hasta 30 productos cargados", "Pagos con tarjeta, OXXO y Mercado Pago", "Configuración de envíos", "Páginas legales", "Dominio propio y publicación"],
+    incluye: ["Tienda en Tiendanube o Shopify con tu diseño", "Hasta 30 productos cargados", "Pagos con tarjeta, OXXO y Mercado Pago", "Configuración de envíos", "Páginas legales", "Conexión de tu dominio y publicación"],
   },
   medida: {
     nombre: "Tienda a la medida",
     precio: "$55,750 MXN",
     porque: "Tu negocio maneja varios productos, variantes o pedidos y necesita su propia tienda con funciones avanzadas, que tú puedas administrar desde tu panel.",
-    incluye: ["Tienda propia desarrollada a la medida", "Variantes, precios por talla e inventario", "Pagos en línea y códigos de descuento", "Cuentas de cliente con inicio de sesión con Google", "Panel para que administres productos y pedidos", "Dominio propio y publicación"],
+    incluye: ["Tienda propia desarrollada a la medida", "Variantes, precios por talla e inventario", "Pagos en línea y códigos de descuento", "Cuentas de cliente con inicio de sesión con Google", "Panel para que administres productos y pedidos", "Conexión de tu dominio y publicación"],
   },
   pro: {
     nombre: "Tienda Pro",
