@@ -70,7 +70,6 @@ h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -.005em; }
 .browser { border-radius: var(--radius); overflow: hidden; background: var(--paper); border: 1px solid var(--line); box-shadow: 0 24px 60px rgba(20, 20, 20, .1); }
 .browser-bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-bottom: 1px solid var(--line); background: #fbfaf8; }
 .browser-bar i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
-.browser-bar span { margin-left: 12px; font-size: .74rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .phone { position: absolute; right: 0; bottom: 0; width: 26%; padding: 5px; border-radius: 24px; background: var(--ink); box-shadow: 0 20px 50px rgba(20, 20, 20, .25); }
 .phone img { border-radius: 19px; aspect-ratio: 9 / 18.5; object-fit: cover; object-position: top; }
 .case-body h3 { font-family: var(--serif); font-weight: 400; font-size: 2.6rem; line-height: 1; margin-bottom: 16px; }
