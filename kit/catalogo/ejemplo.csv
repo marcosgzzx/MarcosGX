@@ -1,0 +1,7 @@
+Nombre,Precio,Categoría,Descripción,Tallas,Estilos,Fotos,Disponible,Mostrar
+Top deportivo,750,Ropa,"Top con tirantes cruzados en la espalda, ideal para entrenar.","XS, S, M, L, XL","Morado, Negro",../../assets/products/adidas-top-morado.webp ../../assets/products/adidas-top-negro.webp,Sí,Sí
+Playera Onyx,"$1,450",Ropa,"Playera sin costuras, corte ""muscle fit"".
+Entallada al cuerpo.","S, M, L, XL","Negro y azul, Negro y gris",../../assets/products/gymshark-onyx-negro-azul-corta.webp,Sí,Sí
+Proteína vegetal 480 g,480,Suplementos,24 g de proteína por porción.,,"Vainilla, Chocolate, Fresa",../../assets/products/falcon-vegetal-vainilla.webp,Agotado,Sí
+Creatina 450 g,450,Suplementos,Creatina monohidratada.,,,../../assets/products/birdman-creatina-450g.webp,Sí,Sí
+Producto oculto,999,Ropa,No debe aparecer.,,,,Sí,No

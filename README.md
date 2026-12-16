@@ -6,6 +6,7 @@ Website Creation and Management by Marcos GX (Monterrey, N.L.). This repository 
 - Questionnaire: https://marcosgzzx.github.io/MarcosGX/portfolio/cuestionario.html (`portfolio/cuestionario.js` holds the packages, questions and recommendation rules)
 - Google Forms version of the questionnaire: `forms/cuestionario.gs` (Apps Script)
 - Footer signature for client sites: `snippets/credito-marcos-gx.html`
+- Editable catalog for client sites (Google Form + Sheet): `kit/catalogo/` (see its README)
 
 Package prices live in the pricing doc, `portfolio/index.html`, `portfolio/cuestionario.js` and `forms/cuestionario.gs`; change them in all four.
 

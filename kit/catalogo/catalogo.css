@@ -1,0 +1,34 @@
+/* Marcos GX · Catálogo desde Google Sheets. Ajusta los colores a la marca del cliente. */
+.catalogo {
+  --cat-ink: #141414;
+  --cat-muted: #6a6862;
+  --cat-line: #e4e1d9;
+  --cat-card: #ffffff;
+  --cat-accent: #141414;
+  --cat-accent-ink: #ffffff;
+  font-family: inherit;
+  color: var(--cat-ink);
+}
+.cat-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+.cat-filter { font: inherit; font-size: .9rem; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--cat-line); background: var(--cat-card); color: var(--cat-ink); cursor: pointer; }
+.cat-filter[aria-pressed="true"] { background: var(--cat-accent); border-color: var(--cat-accent); color: var(--cat-accent-ink); }
+.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; }
+.cat-card { display: flex; flex-direction: column; border: 1px solid var(--cat-line); border-radius: 12px; overflow: hidden; background: var(--cat-card); }
+.cat-photo { position: relative; aspect-ratio: 1; overflow: hidden; background: #f3f1ec; }
+.cat-photo img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
+.cat-nophoto { width: 100%; height: 100%; }
+.cat-badge, .cat-count { position: absolute; top: 10px; padding: 4px 10px; border-radius: 999px; font-size: .72rem; font-weight: 600; }
+.cat-badge { left: 10px; background: var(--cat-ink); color: #fff; }
+.cat-count { right: 10px; background: rgba(255, 255, 255, .9); color: var(--cat-ink); }
+.cat-body { display: flex; flex-direction: column; gap: 6px; padding: 16px; flex: 1; }
+.cat-body h3 { margin: 0; font-size: 1.05rem; line-height: 1.3; }
+.cat-category, .cat-label { margin: 0; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--cat-muted); }
+.cat-label { margin-top: 6px; }
+.cat-price { margin: 0; font-size: 1.15rem; font-weight: 600; }
+.cat-desc { margin: 0; font-size: .92rem; color: var(--cat-muted); line-height: 1.5; }
+.cat-chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.cat-chips li { padding: 4px 10px; border: 1px solid var(--cat-line); border-radius: 999px; font-size: .82rem; }
+.cat-btn { display: inline-flex; justify-content: center; align-items: center; min-height: 44px; margin-top: auto; padding: 0 16px; border-radius: 8px; background: var(--cat-accent); color: var(--cat-accent-ink); text-decoration: none; font-weight: 600; font-size: .92rem; white-space: nowrap; }
+.cat-card.is-soldout .cat-photo img { opacity: .55; }
+.cat-empty { color: var(--cat-muted); }
+@media (max-width: 520px) { .cat-grid { grid-template-columns: 1fr 1fr; gap: 12px; } .cat-body { padding: 12px; } .cat-desc { display: none; } .cat-btn { font-size: .8rem; padding: 0 8px; } }
