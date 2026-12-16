@@ -16,6 +16,7 @@ Ejemplo funcionando: https://marcosgzzx.github.io/MarcosGX/kit/catalogo/ejemplo.
 | `catalogo.js` | Lee la hoja publicada y muestra los productos en el sitio |
 | `catalogo.css` | Diseño del catálogo (cambia los colores al inicio del archivo) |
 | `ejemplo.html`, `ejemplo.csv` | Ejemplo con productos de prueba |
+| `plantilla-catalogo.xlsx` | Excel para que el cliente llene su catálogo, con instrucciones. Se sube a Google Drive, se abre con Hojas de cálculo y se publica igual que en el paso 3 |
 
 ## Configurarlo para un cliente (una vez, unos 10 minutos)
 
